@@ -1,0 +1,15 @@
+node_modules/
+dist/
+reports/*
+!reports/.gitkeep
+.auth/
+.env
+.DS_Store
+
+# Generated delivery/runtime artifacts
+dist-protected/
+release/
+runtime/ms-playwright/
+runtime/reports/
+runtime/.auth/
+runtime/ms-playwright.zip

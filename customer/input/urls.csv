@@ -1,0 +1,5 @@
+pageId,sourceUrl,targetUrl,locale,template
+HOME_PASS,http://localhost:4173/source-home.html,http://localhost:4173/target-home-pass.html,en,Home Page
+HOME_FAIL,http://localhost:4173/source-home.html,http://localhost:4173/target-home-fail.html,en,Home Page
+BROKEN_LINK,http://localhost:4173/source-home.html,http://localhost:4173/broken-link.html,en,Content Page
+BROKEN_IMAGE,http://localhost:4173/source-home.html,http://localhost:4173/broken-image.html,en,Content Page

@@ -1,0 +1,373 @@
+{
+  "siteName": "AEM Migration Validation",
+  "browser": "chromium",
+  "headless": false,
+  "concurrency": 3,
+  "navigationTimeoutMs": 60000,
+  "navigationRetries": 2,
+  "linkTimeoutMs": 20000,
+  "linkCheckRetries": 1,
+  "imageTimeoutMs": 20000,
+  "imageCheckRetries": 1,
+  "validations": {
+    "pageHealth": true,
+    "brokenLinks": true,
+    "brokenImages": true,
+    "titleCompare": true,
+    "textCompare": true,
+    "oldDomainReference": true,
+    "headerFooter": false
+  },
+  "stabilization": {
+    "waitUntil": "domcontentloaded",
+    "additionalWaitMs": 3000,
+    "waitForNetworkIdle": true,
+    "networkIdleTimeoutMs": 5000,
+    "waitForImages": true,
+    "imageWaitTimeoutMs": 10000,
+    "waitForFonts": true,
+    "scrollToBottom": true,
+    "scrollStepPx": 700,
+    "scrollDelayMs": 500,
+    "scrollBackToTop": true,
+    "postScrollWaitMs": 1000
+  },
+  "textCompare": {
+    "enabled": true,
+    "mode": "threshold",
+    "similarityThreshold": 90,
+    "blockSimilarityThreshold": 85,
+    "strictPageMatch": false,
+    "strictBlockMatch": false,
+    "showBlockDiff": true,
+    "contentRootSelectors": [
+      "main",
+      "[role='main']",
+      "article",
+      "#main-content",
+      "#content",
+      ".main-content",
+      ".page-content",
+      ".content",
+      ".cmp-page__main",
+      ".root.container",
+      ".cmp-container",
+      "#primary",
+      "#main",
+      ".main",
+      ".container-main",
+      ".product-content",
+      ".product-detail",
+      ".product-listing",
+      "body"
+    ],
+    "excludeSelectors": [
+      "header",
+      "footer",
+      "nav",
+      ".breadcrumb",
+      ".cmp-breadcrumb",
+      ".skip-link",
+      ".skip-navigation",
+      ".cookie-banner",
+      "#onetrust-banner-sdk",
+      ".onetrust-pc-dark-filter",
+      ".ot-sdk-container",
+      "script",
+      "style",
+      "noscript",
+      ".skip-nav",
+      "[class*=\"skip\"]",
+      "[id*=\"skip\"]",
+      "#truste-consent-track",
+      "#truste-consent-content",
+      "#truste-show-consent",
+      "#truste-consent-button",
+      "#truste-consent-required",
+      "#truste-privacy-button",
+      ".truste_box_overlay",
+      ".truste_overlay",
+      "[id*=\"cookie\"]",
+      "[class*=\"cookie\"]",
+      "[id*=\"consent\"]",
+      "[class*=\"consent\"]",
+      "[id*=\"privacy\"]",
+      "[class*=\"privacy\"]",
+      "[id*=\"onetrust\"]",
+      "[class*=\"onetrust\"]",
+      ".ot-sdk-row",
+      ".ot-sdk-columns",
+      ".ot-floating-button__front",
+      ".cmp-experiencefragment--header",
+      ".cmp-experiencefragment--footer",
+      ".experiencefragment.header",
+      ".experiencefragment.footer",
+      ".social-share",
+      ".share-icons",
+      ".modal",
+      ".overlay",
+      ".newsletter-signup"
+    ],
+    "blockSelectors": [
+      "h1",
+      "h2",
+      "h3",
+      "h4",
+      "p",
+      "li",
+      "td",
+      "th",
+      "figcaption",
+      "a",
+      "button",
+      "[role='button']",
+      ".cmp-title",
+      ".cmp-title__text",
+      ".cmp-text",
+      ".cmp-teaser",
+      ".cmp-teaser__title",
+      ".cmp-teaser__description",
+      ".cmp-card",
+      ".cmp-button",
+      ".cmp-button__text",
+      ".cmp-list",
+      ".cmp-list__item",
+      ".cmp-accordion",
+      ".cmp-accordion__title",
+      ".cmp-accordion__panel",
+      ".cmp-tabs",
+      ".cmp-tabs__tabpanel",
+      "h5",
+      "h6",
+      ".cmp-table",
+      ".cmp-table td",
+      ".cmp-table th",
+      ".cmp-carousel",
+      ".cmp-carousel__item",
+      ".cmp-container > .cmp-text"
+    ],
+    "minimumBlockTextLength": 10
+  },
+  "cookieBanner": {
+    "enabled": true,
+    "acceptSelectors": [
+      "#truste-consent-button",
+      "button:has-text('Accept All')",
+      "button:has-text('Aceptar todo')",
+      "button:has-text('Aceptar')",
+      "button:has-text('Acepto')"
+    ],
+    "closeSelectors": [
+      ".cookie-close",
+      "button:has-text('Close')",
+      "button:has-text('Cerrar')",
+      "[aria-label=\"Close\"]",
+      "[aria-label=\"Cerrar\"]"
+    ],
+    "declineSelectors": [
+      "button:has-text('Decline Non-Required')",
+      "button:has-text('Rechazar')",
+      "button:has-text('Rechazar no requeridas')"
+    ]
+  },
+  "dynamicContent": {
+    "expandAccordions": false,
+    "accordionSelectors": [
+      ".cmp-accordion button",
+      "[aria-expanded='false']"
+    ],
+    "expandTabs": false,
+    "tabSelectors": [
+      ".cmp-tabs button",
+      "[role='tab']"
+    ]
+  },
+  "globalComponents": {
+    "enabled": false,
+    "compareHeaderFooterOnce": true,
+    "groupBy": "locale",
+    "selectors": {
+      "header": "header",
+      "footer": "footer"
+    }
+  },
+  "ignoreRules": {
+    "links": [
+      "mailto:",
+      "tel:",
+      "javascript:",
+      "#"
+    ],
+    "images": [],
+    "textPatterns": [
+      "Cookie preferences",
+      "Accept all cookies",
+      "opens in a new tab",
+      "© 2024",
+      "© 2025",
+      "© 2026",
+      "© #year",
+      "Skip Navigation",
+      "Cookie Settings",
+      "Accept All",
+      "Decline Non-Required",
+      "Corteva Privacy Statement",
+      "Privacy Statement",
+      "Cookie Policy"
+    ],
+    "titleSuffixes": [
+      "| Old Brand",
+      "| New Brand"
+    ],
+    "oldDomainsAllowed": []
+  },
+  "oldDomainPatterns": [
+    "oldsite.com",
+    "legacy-cdn.example.com",
+    "legacy.example.com"
+  ],
+  "severityRules": {
+    "targetPageNotLoading": "Critical",
+    "brokenInternalLink": "High",
+    "brokenExternalLink": "Medium",
+    "brokenImage": "High",
+    "titleMismatch": "Medium",
+    "textThresholdBreach": "High",
+    "oldDomainReference": "High",
+    "missingMetaDescription": "Medium",
+    "consoleError": "Medium",
+    "headerFooterMismatch": "Medium"
+  },
+  "screenshots": {
+    "captureOnFailure": true,
+    "fullPage": true
+  },
+  "reporting": {
+    "outputDir": "reports"
+  },
+  "externalLinkHandling": {
+    "treatBlockedExternalAsWarning": true,
+    "blockedStatusCodes": [
+      999,
+      403,
+      429
+    ],
+    "allowDomains": [
+      "linkedin.com",
+      "facebook.com",
+      "twitter.com",
+      "x.com",
+      "youtube.com",
+      "instagram.com"
+    ]
+  },
+  "authentication": {
+    "enabled": true,
+    "source": {
+      "enabled": true,
+      "mode": "autoLogin",
+      "loginUrl": "https://www.pp.latam.corteva.com/mx/",
+      "loginUrlStrategy": "loginUrl",
+      "usernameEnv": "AEM_SOURCE_USERNAME",
+      "passwordEnv": "AEM_SOURCE_PASSWORD",
+      "storageStatePath": ".auth/source-storage-state.json",
+      "forceRefreshStorageState": false,
+      "selectors": {
+        "username": "#signInName, input[name='signInName'], input[name='username'], input[name='email'], input[type='email'], #username, #email",
+        "password": "#password, input[name='password'], input[type='password']",
+        "submit": "#next, button[type='submit'], input[type='submit'], button:has-text('Sign in'), button:has-text('Login'), button:has-text('Log in')"
+      },
+      "postLogin": {
+        "waitForSelector": "main, [role=\"main\"], .cmp-container, body",
+        "timeoutMs": 60000,
+        "additionalWaitMs": 3000,
+        "requireUrlChange": false,
+        "verifyAfterLogin": true,
+        "verificationUrl": "",
+        "loginPageSelectors": [
+          "input[type='password']",
+          "input[name='password']",
+          "#password"
+        ],
+        "failIfLoginPageStillVisible": true,
+        "waitForRedirectCompletion": true,
+        "redirectUrlPatterns": [
+          "b2clogin.com",
+          "login.microsoftonline.com",
+          "okta.com",
+          "/oauth2/",
+          "/authorize",
+          "/redirect.html",
+          "id_token=",
+          "code="
+        ],
+        "maxRedirectWaitMs": 60000,
+        "stableUrlWaitMs": 2500,
+        "saveSessionStorage": true
+      },
+      "sessionStoragePath": ".auth/source-session-storage.json",
+      "authTiming": {
+        "waitAfterCookieMs": 700,
+        "waitAfterUsernameMs": 200,
+        "waitAfterNextMs": 500,
+        "waitBeforePasswordMs": 300,
+        "waitAfterPasswordMs": 300,
+        "waitBeforeSubmitMs": 700,
+        "elementActionTimeoutMs": 30000
+      }
+    },
+    "target": {
+      "enabled": true,
+      "mode": "autoLogin",
+      "loginUrl": "https://www.pp.latam.corteva.com/mx/",
+      "loginUrlStrategy": "loginUrl",
+      "usernameEnv": "AEM_TARGET_USERNAME",
+      "passwordEnv": "AEM_TARGET_PASSWORD",
+      "storageStatePath": ".auth/target-storage-state.json",
+      "forceRefreshStorageState": false,
+      "selectors": {
+        "username": "#signInName, input[name='signInName'], input[name='username'], input[name='email'], input[type='email'], #username, #email",
+        "password": "#password, input[name='password'], input[type='password']",
+        "submit": "#next, button[type='submit'], input[type='submit'], button:has-text('Sign in'), button:has-text('Login'), button:has-text('Log in')"
+      },
+      "postLogin": {
+        "waitForSelector": "main, [role=\"main\"], .cmp-container, body",
+        "timeoutMs": 60000,
+        "additionalWaitMs": 3000,
+        "requireUrlChange": false,
+        "verifyAfterLogin": true,
+        "verificationUrl": "",
+        "loginPageSelectors": [
+          "input[type='password']",
+          "input[name='password']",
+          "#password"
+        ],
+        "failIfLoginPageStillVisible": true,
+        "waitForRedirectCompletion": true,
+        "redirectUrlPatterns": [
+          "b2clogin.com",
+          "login.microsoftonline.com",
+          "okta.com",
+          "/oauth2/",
+          "/authorize",
+          "/redirect.html",
+          "id_token=",
+          "code="
+        ],
+        "maxRedirectWaitMs": 60000,
+        "stableUrlWaitMs": 2500,
+        "saveSessionStorage": true
+      },
+      "sessionStoragePath": ".auth/target-session-storage.json",
+      "authTiming": {
+        "waitAfterCookieMs": 700,
+        "waitAfterUsernameMs": 200,
+        "waitAfterNextMs": 500,
+        "waitBeforePasswordMs": 300,
+        "waitAfterPasswordMs": 300,
+        "waitBeforeSubmitMs": 700,
+        "elementActionTimeoutMs": 30000
+      }
+    }
+  }
+}
